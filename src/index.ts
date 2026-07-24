@@ -23,11 +23,18 @@ export class HabitTracker {
     return this.habits.get(id);
   }
 
-  completeHabit(id: string, date: Date = new Date()): boolean {
+  completeHabit(id: string, date: Date = new Date()): Habit | undefined {
     const habit = this.habits.get(id);
-    if (!habit) return false;
-    habit.completedDates.push(date);
-    return true;
+    if (!habit) return undefined;
+    
+    // Create a new habit object to avoid mutation (fixes sync bug)
+    const updatedHabit: Habit = {
+      ...habit,
+      completedDates: [...habit.completedDates, date]
+    };
+    
+    this.habits.set(id, updatedHabit);
+    return updatedHabit;
   }
 
   getAllHabits(): Habit[] {

@@ -28,13 +28,13 @@ describe('HabitTracker', () => {
   test('should complete a habit', () => {
     const habit = tracker.addHabit('Meditate', 'daily');
     const result = tracker.completeHabit(habit.id);
-    expect(result).toBe(true);
-    expect(habit.completedDates.length).toBe(1);
+    expect(result).toBeDefined();
+    expect(result?.completedDates.length).toBe(1);
   });
 
-  test('should return false when completing non-existent habit', () => {
+  test('should return undefined when completing non-existent habit', () => {
     const result = tracker.completeHabit('non-existent');
-    expect(result).toBe(false);
+    expect(result).toBeUndefined();
   });
 
   test('should get all habits', () => {
