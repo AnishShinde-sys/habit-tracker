@@ -17,6 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - TypeScript support
 - Jest test suite with full coverage
 - CI/CD with GitHub Actions
+- Comprehensive README documentation with API reference and usage examples
 
 ## [0.1.0] - 2025-07-24
 
